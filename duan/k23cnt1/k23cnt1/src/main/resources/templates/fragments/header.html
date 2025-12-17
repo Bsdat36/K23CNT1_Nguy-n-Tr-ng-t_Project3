@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+
+<body>
+<header th:fragment="siteHeader">
+    <a href="/">Trang chủ</a>
+
+    <span sec:authorize="hasRole('ADMIN')">
+        | <a href="/admin/xe">Quản lý xe</a>
+        | <a href="/logout">Đăng xuất</a>
+    </span>
+
+    <span sec:authorize="!isAuthenticated()">
+        | <a href="/login">Admin Login</a>
+    </span>
+</header>
+</body>
+</html>

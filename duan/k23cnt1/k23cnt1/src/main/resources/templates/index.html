@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Xe Máy NTD</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- HEADER -->
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <h1>Showroom Xe Máy Chính Hãng</h1>
+        <p>Yamaha – Giá tốt – Bảo hành uy tín</p>
+    </div>
+</section>
+
+<!-- DANH SÁCH XE -->
+<div class="container">
+
+    <div class="section-title">
+        <h2>Danh sách xe nổi bật</h2>
+    </div>
+
+    <div class="xe-grid">
+        <div class="xe-card" th:each="xe : ${dsXe}">
+            <img th:src="@{/images/{img}(img=${xe.hinhAnh})}"
+                 th:alt="${xe.tenXe}">
+
+            <h3 th:text="${xe.tenXe}"></h3>
+
+            <div class="price"
+                 th:text="${#numbers.formatDecimal(xe.gia,0,'','.') + ' ₫'}">
+            </div>
+
+            <a th:href="@{/xe/{id}(id=${xe.id})}" class="btn">
+                Xem chi tiết
+            </a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

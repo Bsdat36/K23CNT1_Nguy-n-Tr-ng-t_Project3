@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý Xe</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ĐƠN GIẢN ===== -->
+<header style="padding:15px;background:#111;color:#fff">
+    <a href="/" style="color:#fff">Trang chủ</a> |
+    <a href="/admin/xe" style="color:#fff">Quản lý xe</a> |
+    <a href="/logout" style="color:#fff">Đăng xuất</a>
+</header>
+
+<!-- ===== NỘI DUNG ===== -->
+<section style="padding:20px">
+
+    <h2>Danh sách xe máy</h2>
+
+    <!-- ===== FORM TÌM KIẾM ===== -->
+    <form method="get" action="/admin/xe" style="margin:10px 0">
+        <input type="text"
+               name="keyword"
+               placeholder="Tìm theo tên hoặc mô tả..."
+               th:value="${keyword}"
+               style="padding:6px;width:260px">
+
+        <button type="submit"
+                style="padding:6px 12px;background:#003366;color:#fff;border:none">
+            Tìm
+        </button>
+    </form>
+
+    <!-- ===== THÊM XE ===== -->
+    <a href="/admin/xe/create"
+       style="display:inline-block;margin:10px 0;padding:8px 12px;
+              background:#003366;color:#fff;text-decoration:none">
+        + Thêm xe mới
+    </a>
+
+    <!-- ===== BẢNG ===== -->
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <thead>
+        <tr>
+            <th>Ảnh</th>
+            <th>Tên xe</th>
+            <th>Giá</th>
+            <th>Năm SX</th>
+            <th>Phân khối</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="xe : ${dsXe}">
+            <td>
+                <img th:src="@{/images/{img}(img=${xe.hinhAnh})}"
+                     width="120"
+                     alt="ảnh xe">
+            </td>
+            <td th:text="${xe.tenXe}">Tên xe</td>
+
+            <!-- 🔴 ĐÃ SỬA – KHÔNG CÒN formatDecimal -->
+            <td th:text="${xe.gia} + ' đ'">Giá</td>
+
+            <td th:text="${xe.namSanXuat}">Năm</td>
+            <td th:text="${xe.phanKhoi}">PK</td>
+            <td>
+                <a th:href="@{/admin/xe/edit/{id}(id=${xe.id})}">Sửa</a>
+                |
+                <a th:href="@{/admin/xe/delete/{id}(id=${xe.id})}"
+                   onclick="return confirm('Xoá xe này?')">
+                    Xoá
+                </a>
+            </td>
+        </tr>
+
+        <!-- ===== KHÔNG CÓ DỮ LIỆU ===== -->
+        <tr th:if="${#lists.isEmpty(dsXe)}">
+            <td colspan="6" style="text-align:center;color:red">
+                Không có xe nào
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</section>
+
+</body>
+</html>

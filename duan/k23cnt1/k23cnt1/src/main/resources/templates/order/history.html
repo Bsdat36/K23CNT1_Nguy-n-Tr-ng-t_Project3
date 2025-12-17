@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch sử đơn hàng</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<div class="container">
+    <h2>Lịch sử đơn hàng của bạn</h2>
+
+    <div th:if="${orders.isEmpty()}">
+        <p>Bạn chưa có đơn hàng nào.</p>
+    </div>
+
+    <div th:each="dh : ${orders}">
+        <h3>Đơn #<span th:text="${dh.id}"></span> - Ngày: <span th:text="${dh.ngayTao}"></span>
+            - Trạng thái: <span th:text="${dh.trangThai}"></span>
+        </h3>
+
+        <table width="100%" cellpadding="10">
+            <thead>
+            <tr>
+                <th>Xe</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${dh.items}">
+                <td th:text="${item.tenXe}"></td>
+                <td th:text="${#numbers.formatDecimal(item.gia,0,'COMMA',0,'POINT')} + ' VNĐ'"></td>
+                <td th:text="${item.soLuong}"></td>
+                <td th:text="${#numbers.formatDecimal(item.thanhTien,0,'COMMA',0,'POINT')} + ' VNĐ'"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h4>
+            Tổng tiền: <span th:text="${#numbers.formatDecimal(dh.tongTien,0,'COMMA',0,'POINT')} + ' VNĐ'"></span>
+        </h4>
+
+        <hr>
+    </div>
+
+</div>
+
+<div th:replace="fragments/footer :: siteFooter"></div>
+</body>
+</html>

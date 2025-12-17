@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Thêm / Sửa Xe</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ĐƠN GIẢN – KHÔNG FRAGMENT ===== -->
+<header style="padding:15px;background:#111;color:#fff">
+    <a href="/" style="color:#fff">Trang chủ</a> |
+    <a href="/admin/xe" style="color:#fff">Quản lý xe</a> |
+    <a href="/logout" style="color:#fff">Đăng xuất</a>
+</header>
+
+<!-- ===== FORM ===== -->
+<section style="padding:20px;max-width:600px">
+
+    <h2 th:text="${xe.id == null ? 'Thêm xe mới' : 'Sửa xe'}"></h2>
+
+    <form th:action="@{/admin/xe/save}"
+          method="post"
+          th:object="${xe}">
+
+        <!-- ID (ẩn) -->
+        <input type="hidden" th:field="*{id}"/>
+
+        <label>Tên xe</label><br>
+        <input type="text" th:field="*{tenXe}" required><br><br>
+
+        <label>Giá</label><br>
+        <input type="number" th:field="*{gia}" required><br><br>
+
+        <label>Năm sản xuất</label><br>
+        <input type="number" th:field="*{namSanXuat}" required><br><br>
+
+        <label>Phân khối</label><br>
+        <input type="number" th:field="*{phanKhoi}"><br><br>
+
+        <label>Ảnh (tên file trong /images)</label><br>
+        <input type="text" th:field="*{hinhAnh}" placeholder="vd: yamaha.jpg"><br><br>
+
+        <label>Loại xe</label>
+        <select name="loaiXeId" required>
+            <option th:each="l : ${dsLoaiXe}"
+                    th:value="${l.id}"
+                    th:text="${l.tenLoai}">
+            </option>
+        </select>
+
+
+        <br><br>
+
+        <button type="submit"
+                style="padding:8px 14px;background:#003366;color:#fff;border:none">
+            💾 Lưu
+        </button>
+
+        <a href="/admin/xe" style="margin-left:10px">⬅ Quay lại</a>
+
+    </form>
+
+</section>
+
+</body>
+</html>

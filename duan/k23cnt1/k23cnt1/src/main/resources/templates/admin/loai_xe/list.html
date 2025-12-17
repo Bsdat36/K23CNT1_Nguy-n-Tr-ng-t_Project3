@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý Loại Xe</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<h2>Quản lý Loại Xe</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Tên loại</th>
+    </tr>
+    <tr th:each="lx : ${dsLoaiXe}">
+        <td th:text="${lx.id}"></td>
+        <td th:text="${lx.tenLoai}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

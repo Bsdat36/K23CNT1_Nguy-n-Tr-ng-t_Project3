@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${xe.tenXe}">Chi tiết xe</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ĐƠN GIẢN ===== -->
+<header style="padding:15px;background:#111;color:#fff">
+    <a href="/" style="color:#fff">Trang chủ</a> |
+    <a href="/gio-hang" style="color:#fff">Giỏ hàng</a> |
+    <a href="/login" style="color:#fff">Admin</a>
+</header>
+
+<!-- ===== NỘI DUNG ===== -->
+<section style="padding:20px">
+
+    <h2 th:text="${xe.tenXe}">Tên xe</h2>
+
+    <img th:src="@{/images/{img}(img=${xe.hinhAnh})}"
+         width="320"
+         alt="ảnh xe">
+
+    <p>
+        <b>Giá:</b>
+        <span th:text="${#numbers.formatInteger(xe.gia, 3, 'COMMA')}"></span> đ
+    </p>
+
+    <p>
+        <b>Năm sản xuất:</b>
+        <span th:text="${xe.namSanXuat}"></span>
+    </p>
+
+    <p>
+        <b>Phân khối:</b>
+        <span th:text="${xe.phanKhoi}"></span> cc
+    </p>
+
+    <p>
+        <b>Mô tả:</b>
+    </p>
+    <p th:text="${xe.moTa}"></p>
+
+    <!-- ===== THÊM GIỎ HÀNG ===== -->
+    <form th:action="@{/gio-hang/add/{id}(id=${xe.id})}" method="post">
+        <button type="submit"
+                style="padding:10px 20px;background:#c00;color:#fff;border:none">
+            🛒 Thêm vào giỏ hàng
+        </button>
+    </form>
+
+    <hr>
+
+    <!-- ===== XE CÙNG LOẠI ===== -->
+    <h3>Xe cùng loại</h3>
+
+    <ul>
+        <li th:each="x : ${xeCungLoai}">
+            <a th:href="@{/xe/{id}(id=${x.id})}"
+               th:text="${x.tenXe}">
+            </a>
+        </li>
+
+        <li th:if="${#lists.isEmpty(xeCungLoai)}">
+            Không có xe cùng loại
+        </li>
+    </ul>
+
+</section>
+
+</body>
+</html>

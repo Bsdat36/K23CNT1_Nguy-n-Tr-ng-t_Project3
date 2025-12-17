@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>403 - Không có quyền</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .error-box {
+            width: 520px;
+            margin: 120px auto;
+            background: #111;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+        }
+
+        .error-box h1 {
+            font-size: 64px;
+            margin-bottom: 10px;
+            color: #ff5252;
+        }
+
+        .error-box p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .error-box a {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #003366;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .error-box a:hover {
+            background: #00bcd4;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<div class="error-box">
+    <h1>403</h1>
+    <p>Bạn không có quyền truy cập chức năng này.</p>
+    <a href="/">Quay về trang chủ</a>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

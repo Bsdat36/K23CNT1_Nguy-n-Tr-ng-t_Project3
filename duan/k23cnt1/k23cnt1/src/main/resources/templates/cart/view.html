@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- HEADER -->
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<div class="container">
+    <h2>Giỏ hàng của bạn</h2>
+
+    <!-- GIỎ TRỐNG -->
+    <p th:if="${cartItems == null or cartItems.isEmpty()}">
+        Giỏ hàng đang trống.
+    </p>
+
+    <!-- BẢNG GIỎ -->
+    <table th:if="${cartItems != null and !cartItems.isEmpty()}"
+           width="100%" cellpadding="10" border="1">
+
+        <thead>
+        <tr>
+            <th>Xe</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="item : ${cartItems}">
+            <td th:text="${item.xeMay.tenXe}">Tên xe</td>
+            <td th:text="${currencyUtil.formatVND(item.giaTaiThoiDiemDat)}">Giá</td>
+            <td th:text="${item.soLuong}">SL</td>
+            <td th:text="${currencyUtil.formatVND(item.thanhTien)}">TT</td>
+            <td>
+                <form th:action="@{/gio-hang/remove/{id}(id=${item.id})}"
+                      method="post"
+                      onsubmit="return confirm('Xoá xe này khỏi giỏ?')">
+                    <button type="submit">Xoá</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- TỔNG TIỀN -->
+    <h3 th:if="${cartItems != null and !cartItems.isEmpty()}">
+        Tổng tiền:
+        <span th:text="${currencyUtil.formatVND(tongTien)}">0 VNĐ</span>
+    </h3>
+
+    <!-- ĐẶT HÀNG -->
+    <form th:if="${cartItems != null and !cartItems.isEmpty()}"
+          th:action="@{/dat-hang}"
+          method="post"
+          onsubmit="return confirm('Xác nhận đặt hàng?')">
+        <button type="submit">Đặt hàng</button>
+    </form>
+</div>
+
+<!-- FOOTER -->
+<div th:replace="fragments/footer :: siteFooter"></div>
+
+</body>
+</html>

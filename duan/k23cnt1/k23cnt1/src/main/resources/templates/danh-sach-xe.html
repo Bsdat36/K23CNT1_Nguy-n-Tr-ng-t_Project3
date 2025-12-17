@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách xe</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="fragments/header :: siteHeader"></div>
+
+<section class="danh-sach-xe">
+    <h2 th:text="'Danh sách xe: ' + ${loaiXe.tenLoai}">Danh sách xe</h2>
+
+    <!-- Filter & Search -->
+    <form th:action="@{/xe/loai/{id}(id=${loaiXe.id})}" method="get" class="filter-form">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm kiếm tên xe">
+        <input type="number" name="min" th:value="${min}" placeholder="Giá từ">
+        <input type="number" name="max" th:value="${max}" placeholder="Đến">
+        <select name="sort">
+            <option value="">-- Sắp xếp --</option>
+            <option value="tenAsc" th:selected="${sort=='tenAsc'}">Tên A-Z</option>
+            <option value="tenDesc" th:selected="${sort=='tenDesc'}">Tên Z-A</option>
+            <option value="giaAsc" th:selected="${sort=='giaAsc'}">Giá thấp → cao</option>
+            <option value="giaDesc" th:selected="${sort=='giaDesc'}">Giá cao → thấp</option>
+        </select>
+        <button type="submit">Lọc</button>
+    </form>
+
+    <!-- Xe List -->
+    <div class="xe-list">
+        <div th:each="xe : ${page.content}" class="xe-item">
+            <a th:href="@{/xe/{id}(id=${xe.id})}">
+                <img th:src="@{/images/{img}(img=${xe.hinhAnh})}" th:alt="${xe.tenXe}" width="200">
+                <h4 th:text="${xe.tenXe}">Tên xe</h4>
+                <p th:text="${#numbers.formatDecimal(xe.gia,0,'','.') + ' đ'}">Giá</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <a th:if="${page.hasPrevious()}" th:href="@{|/xe/loai/${loaiXe.id}?page=${page.number-1}&keyword=${keyword}&min=${min}&max=${max}&sort=${sort}|}">&laquo; Trước</a>
+        <span th:text="${page.number + 1}">1</span> / <span th:text="${page.totalPages}">1</span>
+        <a th:if="${page.hasNext()}" th:href="@{|/xe/loai/${loaiXe.id}?page=${page.number+1}&keyword=${keyword}&min=${min}&max=${max}&sort=${sort}|}">Tiếp &raquo;</a>
+    </div>
+</section>
+
+<div th:replace="fragments/footer :: siteFooter"></div>
+
+</body>
+</html>
